@@ -83,8 +83,13 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit;opacity:.86}
     <h1 data-reveal="up" data-reveal-delay="340" style="margin: 0; color: #FBF3E1; font-weight: 200; font-size: min(clamp(26px,3.5vw,54px), calc((100vw - 48px) / 22)); line-height: 1.08; letter-spacing: -.01em; font-family:'Newsreader',var(--font-serif);font-weight:250;font-style:normal"><span style="white-space:nowrap">Discover the craft behind every Indian spirit,</span><br><span style="font-weight:450">and the stories that shape it.</span></h1>
   </div>
   <sc-if value="{{ calOpen }}" hint-placeholder-val="{{ false }}"><div onClick="{{ calClose }}" style="position:fixed;inset:0;z-index:44"></div></sc-if>
-  <div data-screen-label="01b Quick buy" style="opacity:{{ qbOp }};pointer-events:{{ qbPe }};visibility:{{ qbVis }};transition:{{ qbTr }};position:fixed;z-index:45;left:50%;bottom:clamp(28px,6vh,64px);transform:translateX(-50%);width:min(760px,calc(100% - 40px));display:grid;grid-template-columns:{{ mb.qbCols }};border:1px solid #FFFFFF;color:#FFFFFF">
+  <div data-screen-label="01b Quick buy" style="opacity:{{ qbOp }};pointer-events:{{ qbPe }};visibility:{{ qbVis }};transition:{{ qbTr }};position:{{ qbPos }};z-index:45;left:50%;bottom:clamp(28px,6vh,64px);transform:translateX(-50%);width:min(760px,calc(100% - 40px));display:grid;grid-template-columns:{{ mb.qbCols }};border:1px solid #FFFFFF;color:#FFFFFF">
     <span aria-hidden="true" style="position:absolute;inset:0;z-index:-1;background:rgba(77,77,60,.34);backdrop-filter:blur(16px) saturate(1.05);-webkit-backdrop-filter:blur(16px) saturate(1.05)"></span>
+    <div role="tablist" aria-label="Booking type" style="position:absolute;left:-1px;bottom:100%;display:flex">
+      <sc-for list="{{ qbTabs }}" as="qt" hint-placeholder-count="2">
+        <button role="tab" aria-selected="{{ qt.on }}" onClick="{{ qt.pick }}" style="padding:10px 18px;border:1px solid #FFFFFF;border-bottom:0;margin-right:-1px;background:{{ qt.bg }};color:{{ qt.col }};font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:background 280ms ease, color 280ms ease">{{ qt.label }}</button>
+      </sc-for>
+    </div>
     <div style="position:relative;border-right:1px solid #FFFFFF">
       <button onClick="{{ calToggle }}" style="width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:{{ mb.qbDatePad }};border:0;background:transparent;color:#FFFFFF;font:inherit;text-align:left;cursor:pointer">
         <span style="font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF">Date</span>
@@ -120,7 +125,7 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit;opacity:.86}
       </div>
     </div>
     <div style="display:flex;align-items:stretch;padding:{{ mb.qbBookPad }};grid-column:{{ mb.qbBookSpan }};border-top:{{ mb.qbBookBd }}">
-      <a href="{{ qbHref }}" data-cursor="book" onMouseEnter="{{ hv.qb }}" onMouseLeave="{{ ctaOff }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;width:{{ mb.qbBookW }};min-height:44px;padding:{{ mb.qbBtnPad }};box-sizing:border-box;background:#FFFFFF;border:0;color:#4D4D3C;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap">Book Now{{ ar.qb }}</a>
+      <a href="{{ qbHref }}" data-cursor="book" onMouseEnter="{{ hv.qb }}" onMouseLeave="{{ ctaOff }}" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;width:{{ mb.qbBookW }};min-height:44px;padding:{{ mb.qbBtnPad }};box-sizing:border-box;background:#FFFFFF;border:0;color:#4D4D3C;font-family:var(--font-sans);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap">{{ qbCta }}{{ ar.qb }}</a>
     </div>
   </div>
 </section>
@@ -186,14 +191,68 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit;opacity:.86}
   </sc-for>
 </section>
 
-<section data-screen-label="03c As seen on" style="height:{{ mb.pressH }};box-sizing:border-box;padding:{{ mb.pressPad }};background:#F7F7F6;display:flex;flex-direction:{{ mb.pressDir }};align-items:center;gap:{{ mb.pressGap }};color:#000000">
-  <span style="flex:none;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#000000">As seen on</span>
+<section data-screen-label="03c As seen on" style="height:{{ mb.pressH }};box-sizing:border-box;padding:{{ mb.pressPad }};background:#4D4D3C;display:flex;flex-direction:{{ mb.pressDir }};align-items:center;gap:{{ mb.pressGap }};color:#000000">
+  <span style="flex:none;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FBF3E1">As seen on</span>
   <div style="flex:{{ mb.pressFlex }};min-width:0;width:{{ mb.pressW }};display:flex;flex-wrap:{{ mb.pressWrap }};justify-content:{{ mb.pressJ }};align-items:center;gap:{{ mb.pressLogoGap }}">
     <sc-for list="{{ press }}" as="pr" hint-placeholder-count="6">
-      <a href="#" title="{{ pr.n }}" style="display:flex;align-items:center;transition:opacity 200ms ease" style-hover="opacity:.75"><img src="{{ pr.img }}" alt="{{ pr.n }}" style="display:block;width:auto;max-width:100%;height:{{ pr.h }};filter:brightness(0)"></a>
+      <a href="#" title="{{ pr.n }}" style="display:flex;align-items:center;transition:opacity 200ms ease" style-hover="opacity:.75"><img src="{{ pr.img }}" alt="{{ pr.n }}" style="display:block;width:auto;max-width:100%;height:{{ pr.h }};filter:brightness(0) invert(95%) sepia(8%) saturate(400%)"></a>
     </sc-for>
   </div>
 </section>
+
+<section id="dine" data-screen-label="07 Explore the menu" style="display:grid;grid-template-columns:{{ mb.dnCols }};gap:{{ mb.dnGap }};align-items:stretch;grid-template-rows:{{ mb.dnRows }};height:{{ mb.dnH }};background:#FBF3E1;padding:{{ mb.dnPad }}">
+  <div style="display:flex;flex-direction:column;justify-content:center;gap:28px;padding:{{ mb.dnTxtPad }};background:#FBF3E1">
+    <h2 data-reveal="left" style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(40px,4vw,60px);line-height:1.02;font-weight:250;letter-spacing:-.01em;color:#4D4D3C">Explore the <span style="font-weight:450">Nuance of Flavour</span></h2>
+    <p style="margin:0;max-width:440px;font-size:16px;line-height:1.6;color:#4D4D3C;text-wrap:pretty">Every month, we build the course around a core set of Goan ingredients and take each one deeper, from the first course to the last. At the bar, the flavour takes shape in the glass.</p>
+    <a href="#reserve" onMouseEnter="{{ hv.blog }}" onMouseLeave="{{ ctaOff }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding-bottom:4px;border-bottom:1px solid #4D4D3C;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4D4D3C;white-space:nowrap;font-family:var(--font-sans)">Make a Reservation{{ ar.blog }}</a>
+  </div>
+  <div style="position:relative;min-height:0;background:#E2D1A5;order:{{ mb.dnImgO }}">
+    <img src="uploads/Rustic Crab Masala and Kokum Cocktail.png" alt="Crab Xec Xec and a Kokum Feni Sour on a wooden tray" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:rgba(20,20,14,.62)"></div>
+    <sc-for list="{{ menuDots }}" as="mh" hint-placeholder-count="0">
+      <img src="uploads/Rustic Crab Masala and Kokum Cocktail.png" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-mask-image:{{ mh.mask }};mask-image:{{ mh.mask }};transition:opacity 500ms ease;opacity:{{ mh.op }}">
+    </sc-for>
+    <div ref="{{ menuBoxRef }}" style="position:absolute;inset:0;pointer-events:none">
+      <sc-for list="{{ menuDots }}" as="md" hint-placeholder-count="5">
+        <div onMouseEnter="{{ md.enter }}" onClick="{{ md.enter }}" onMouseLeave="{{ menuDotLeave }}" style="position:absolute;left:{{ md.x }};top:{{ md.y }};width:{{ mb.dotZ }};height:{{ mb.dotZ }};margin:{{ mb.dotZM }};border-radius:50%;display:grid;place-items:center;pointer-events:auto;cursor:pointer;z-index:{{ md.z }}">
+          <span style="position:absolute;display:{{ mb.pulseD }};width:12px;height:12px;border-radius:50%;background:rgba(251,243,225,.6);animation:tgccPulseSm 2400ms ease-out infinite;animation-delay:{{ md.pd }}"></span>
+          <span style="position:relative;display:grid;place-items:center;box-sizing:border-box;width:{{ mb.dotSz }};height:{{ mb.dotSz }};border-radius:50%;background:{{ mb.dotBg }};border:{{ mb.dotBd }};box-shadow:{{ mb.dotGlow }};transition:transform 300ms cubic-bezier(.2,.7,.2,1);transform:scale({{ md.ds }})"><span style="display:{{ mb.plusD }};position:absolute;width:9px;height:1px;background:#FBF3E1"></span><span style="display:{{ mb.plusD }};position:absolute;width:1px;height:9px;background:#FBF3E1"></span></span>
+          <div style="position:absolute;left:{{ md.lx }};right:{{ md.rx }};top:50%;width:min(280px,60vw);box-sizing:border-box;padding:14px 18px;border:1px solid rgba(255,255,255,.55);background:rgba(251,243,225,.16);backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(255,255,255,.12), 0 8px 28px rgba(28,28,20,.18);display:flex;flex-direction:column;gap:4px;text-align:left;pointer-events:none;transform-origin:{{ md.org }};transition:opacity 280ms ease, transform 380ms cubic-bezier(.2,.7,.2,1);opacity:{{ md.op }};transform:translateY(-50%) translateX({{ md.ty }}) scale({{ md.sc }})">
+            <span style="font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 6px rgba(20,20,14,.35)">{{ md.kind }}</span>
+            <span style="font-family:var(--font-serif);font-size:20px;line-height:1.1;color:#FFFFFF;white-space:nowrap;text-shadow:0 1px 8px rgba(20,20,14,.35)">{{ md.n }}</span>
+            <span style="display:{{ md.dD }};margin-top:4px;font-size:13px;line-height:1.45;color:#FFFFFF;white-space:normal;text-wrap:pretty;text-shadow:0 1px 6px rgba(20,20,14,.45)">{{ md.d }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="05 Awards" style="background:#EDEAE3;padding:0 clamp(20px,4vw,56px)">
+  <div style="display:{{ mb.awMob }};overflow:hidden">
+    <div style="display:flex;width:300%;transition:transform 800ms cubic-bezier(.65,0,.35,1);transform:translateX({{ awX }})">
+      <div style="width:33.3333%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px"><span style="flex:none;width:28px;height:28px;border:1px dashed rgba(77,77,60,.6);border-radius:50%"></span><span style="font-family:var(--font-serif);font-size:18px;line-height:1.2;color:#4D4D3C">Asia's First Whisky Experience</span></div>
+      <div style="width:33.3333%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px"><span style="flex:none;width:28px;height:28px;border:1px dashed rgba(77,77,60,.6);border-radius:50%"></span><span style="font-family:var(--font-serif);font-size:18px;line-height:1.2;color:#4D4D3C">India's Top 10 Bars</span></div>
+      <div style="width:33.3333%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px"><span style="flex:none;width:28px;height:28px;border:1px dashed rgba(77,77,60,.6);border-radius:50%"></span><span style="font-family:var(--font-serif);font-size:18px;line-height:1.2;color:#4D4D3C">Goa Tourism Recommendation</span></div>
+    </div>
+  </div>
+  <div style="display:{{ mb.awDesk }};grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div style="display:flex;align-items:center;justify-content:{{ mb.awJ }};gap:16px;padding:{{ mb.awPad }};border-right:{{ mb.awBr }};border-bottom:{{ mb.awBb }};">
+      <span title="Award logo placeholder" style="flex:none;width:32px;height:32px;border:1px dashed rgba(77,77,60,.6);border-radius:50%"></span>
+      <span style="font-family:var(--font-serif);font-size:clamp(18px,1.5vw,22px);line-height:1.2;color:#4D4D3C">Asia's First Whisky Experience</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:{{ mb.awJ }};gap:16px;padding:{{ mb.awPad }};border-right:{{ mb.awBr }};border-bottom:{{ mb.awBb }};">
+      <span title="Award logo placeholder" style="flex:none;width:32px;height:32px;border:1px dashed rgba(77,77,60,.6);border-radius:50%"></span>
+      <span style="font-family:var(--font-serif);font-size:clamp(18px,1.5vw,22px);line-height:1.2;color:#4D4D3C">India's Top 10 Bars</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:{{ mb.awJ }};gap:16px;padding:{{ mb.awPad }};">
+      <span title="Award logo placeholder" style="flex:none;width:32px;height:32px;border:1px dashed rgba(77,77,60,.6);border-radius:50%"></span>
+      <span style="font-family:var(--font-serif);font-size:clamp(18px,1.5vw,22px);line-height:1.2;color:#4D4D3C">Goa Tourism Recommendation</span>
+    </div>
+  </div>
+</section>
+
+
 
 <section id="visit" ref="{{ visitRef }}" data-screen-label="04 Visit" style="position:relative;height:{{ mb.visitH }};background:#FBF3E1">
   <div style="position:sticky;top:0;height:{{ mb.visitH }};overflow:hidden;background:#FBF3E1">
@@ -274,28 +333,59 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit;opacity:.86}
   </div>
 </section>
 
-
-
-<section data-screen-label="05 Awards" style="background:#4D4D3C;padding:0 clamp(20px,4vw,56px)">
-  <div style="display:{{ mb.awMob }};overflow:hidden">
-    <div style="display:flex;width:300%;transition:transform 800ms cubic-bezier(.65,0,.35,1);transform:translateX({{ awX }})">
-      <div style="width:33.3333%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px"><span style="flex:none;width:28px;height:28px;border:1px dashed rgba(255,255,255,.7);border-radius:50%"></span><span style="font-family:var(--font-serif);font-size:18px;line-height:1.2;color:#FFFFFF">Asia's First Whisky Experience</span></div>
-      <div style="width:33.3333%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px"><span style="flex:none;width:28px;height:28px;border:1px dashed rgba(255,255,255,.7);border-radius:50%"></span><span style="font-family:var(--font-serif);font-size:18px;line-height:1.2;color:#FFFFFF">India's Top 10 Bars</span></div>
-      <div style="width:33.3333%;display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 8px"><span style="flex:none;width:28px;height:28px;border:1px dashed rgba(255,255,255,.7);border-radius:50%"></span><span style="font-family:var(--font-serif);font-size:18px;line-height:1.2;color:#FFFFFF">Goa Tourism Recommendation</span></div>
-    </div>
+<section id="glimpse" data-screen-label="04g Glimpse" style="background:#FBF3E1;padding:clamp(48px,5vw,80px) 0 clamp(16px,2vw,32px)">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;padding:0 clamp(24px,6vw,96px);margin-bottom:clamp(32px,3.5vw,56px)">
+    <h2 data-reveal="up" style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(40px,4vw,60px);line-height:1.02;font-weight:250;letter-spacing:-.01em;color:#4D4D3C">A Glimpse of <span style="font-weight:450">the Craft</span></h2>
+    <p style="margin:0;max-width:380px;font-size:16px;line-height:1.6;color:#4D4D3C;text-wrap:pretty">Hear it from our guests. Every photo here was shared by someone who spent a day with us.</p>
   </div>
-  <div style="display:{{ mb.awDesk }};grid-template-columns:repeat(3,minmax(0,1fr))">
-    <div style="display:flex;align-items:center;justify-content:{{ mb.awJ }};gap:16px;padding:{{ mb.awPad }};border-right:{{ mb.awBr }};border-bottom:{{ mb.awBb }};">
-      <span title="Award logo placeholder" style="flex:none;width:32px;height:32px;border:1px dashed rgba(255,255,255,.7);border-radius:50%"></span>
-      <span style="font-family:var(--font-serif);font-size:clamp(18px,1.5vw,22px);line-height:1.2;color:#FFFFFF">Asia's First Whisky Experience</span>
+  <div style="overflow-x:{{ mb.gOv }};padding:0 clamp(24px,6vw,96px)">
+    <div style="display:flex;flex-direction:column;gap:{{ mb.gGap }};width:{{ mb.gRowW }}">
+    <div style="display:flex;gap:{{ mb.gGap }};width:{{ mb.gRowW }}">
+      <div style="position:relative;flex-grow:1.58;flex-shrink:1;flex-basis:{{ mb.gBasis }};height:{{ mb.gItemH }};aspect-ratio:1.58;background:#E7DEC8">
+        <image-slot id="g-1" shape="rect" radius="0" placeholder="Guest photo" style="display:block;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;box-sizing:border-box;padding:clamp(14px,1.4vw,22px);background:linear-gradient(to top, rgba(20,18,14,.92) 0%, rgba(20,18,14,.7) 32%, rgba(20,18,14,0) 68%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden">
+          <p style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:400;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">“We came for the whisky and stayed for the conversation. Everyone spoke about the farmers like family.”</p>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45)">Ananya R.</span>
+        </div>
+      </div>
+      <div style="position:relative;flex-grow:2.57;flex-shrink:1;flex-basis:{{ mb.gBasis }};height:{{ mb.gItemH }};aspect-ratio:2.57;background:#E7DEC8">
+        <image-slot id="g-2" shape="rect" radius="0" placeholder="Guest photo" style="display:block;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;box-sizing:border-box;padding:clamp(14px,1.4vw,22px);background:linear-gradient(to top, rgba(20,18,14,.92) 0%, rgba(20,18,14,.7) 32%, rgba(20,18,14,0) 68%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden">
+          <p style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:400;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">“The six-course dinner followed the kokum from the orchard to the glass. I have never thought about one ingredient so closely.”</p>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45)">Rohan M.</span>
+        </div>
+      </div>
+      <div style="position:relative;flex-grow:1.69;flex-shrink:1;flex-basis:{{ mb.gBasis }};height:{{ mb.gItemH }};aspect-ratio:1.69;background:#E7DEC8">
+        <image-slot id="g-3" shape="rect" radius="0" placeholder="Guest photo" style="display:block;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;box-sizing:border-box;padding:clamp(14px,1.4vw,22px);background:linear-gradient(to top, rgba(20,18,14,.92) 0%, rgba(20,18,14,.7) 32%, rgba(20,18,14,0) 68%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden">
+          <p style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:400;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">“Small batches and honest answers. Nobody rushed us and nobody oversold anything.”</p>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45)">Clara W.</span>
+        </div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:{{ mb.awJ }};gap:16px;padding:{{ mb.awPad }};border-right:{{ mb.awBr }};border-bottom:{{ mb.awBb }};">
-      <span title="Award logo placeholder" style="flex:none;width:32px;height:32px;border:1px dashed rgba(255,255,255,.7);border-radius:50%"></span>
-      <span style="font-family:var(--font-serif);font-size:clamp(18px,1.5vw,22px);line-height:1.2;color:#FFFFFF">India's Top 10 Bars</span>
+    <div style="display:flex;gap:{{ mb.gGap }};width:{{ mb.gRowW }}">
+      <div style="position:relative;flex-grow:2.57;flex-shrink:1;flex-basis:{{ mb.gBasis }};height:{{ mb.gItemH }};aspect-ratio:2.57;background:#E7DEC8">
+        <image-slot id="g-4" shape="rect" radius="0" placeholder="Guest photo" style="display:block;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;box-sizing:border-box;padding:clamp(14px,1.4vw,22px);background:linear-gradient(to top, rgba(20,18,14,.92) 0%, rgba(20,18,14,.7) 32%, rgba(20,18,14,0) 68%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden">
+          <p style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:400;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">“The tasting room in late afternoon light is worth the drive from Panjim on its own.”</p>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45)">Farhan and Meera</span>
+        </div>
+      </div>
+      <div style="position:relative;flex-grow:1.58;flex-shrink:1;flex-basis:{{ mb.gBasis }};height:{{ mb.gItemH }};aspect-ratio:1.58;background:#E7DEC8">
+        <image-slot id="g-5" shape="rect" radius="0" placeholder="Guest photo" style="display:block;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;box-sizing:border-box;padding:clamp(14px,1.4vw,22px);background:linear-gradient(to top, rgba(20,18,14,.92) 0%, rgba(20,18,14,.7) 32%, rgba(20,18,14,0) 68%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden">
+          <p style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:400;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">“Our team offsite ended at one long table with the master distiller. People are still talking about it.”</p>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45)">Kavya S.</span>
+        </div>
+      </div>
+      <div style="position:relative;flex-grow:1.69;flex-shrink:1;flex-basis:{{ mb.gBasis }};height:{{ mb.gItemH }};aspect-ratio:1.69;background:#E7DEC8">
+        <image-slot id="g-6" shape="rect" radius="0" placeholder="Guest photo" style="display:block;width:100%;height:100%"></image-slot>
+        <div style="position:absolute;inset:0;pointer-events:none;box-sizing:border-box;padding:clamp(14px,1.4vw,22px);background:linear-gradient(to top, rgba(20,18,14,.92) 0%, rgba(20,18,14,.7) 32%, rgba(20,18,14,0) 68%);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden">
+          <p style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(15px,1.1vw,17px);line-height:1.35;font-weight:400;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45);text-wrap:pretty;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">“I finally understand why Indian whisky tastes the way it does. It starts with the barley.”</p>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 2px rgba(0,0,0,.45)">Arjun D.</span>
+        </div>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:{{ mb.awJ }};gap:16px;padding:{{ mb.awPad }};">
-      <span title="Award logo placeholder" style="flex:none;width:32px;height:32px;border:1px dashed rgba(255,255,255,.7);border-radius:50%"></span>
-      <span style="font-family:var(--font-serif);font-size:clamp(18px,1.5vw,22px);line-height:1.2;color:#FFFFFF">Goa Tourism Recommendation</span>
     </div>
   </div>
 </section>
@@ -320,33 +410,6 @@ a{color:inherit;text-decoration:none}a:hover{color:inherit;opacity:.86}
   </div>
 </section>
 
-<section id="dine" data-screen-label="07 Explore the menu" style="display:grid;grid-template-columns:{{ mb.dnCols }};gap:{{ mb.dnGap }};align-items:stretch;grid-template-rows:{{ mb.dnRows }};height:{{ mb.dnH }};background:#F0E3C3;padding:{{ mb.dnPad }}">
-  <div style="display:flex;flex-direction:column;justify-content:center;gap:28px;padding:{{ mb.dnTxtPad }};background:#F3E7CC">
-    <h2 data-reveal="left" style="margin:0;font-family:'Newsreader',var(--font-serif);font-size:clamp(40px,4vw,60px);line-height:1.02;font-weight:250;letter-spacing:-.01em;color:#4D4D3C">Explore the <span style="font-weight:450">Nuance of Flavour</span></h2>
-    <p style="margin:0;max-width:440px;font-size:16px;line-height:1.6;color:#4D4D3C;text-wrap:pretty">Every month, we build the course around a core set of Goan ingredients and take each one deeper, from the first course to the last. At the bar, the flavour takes shape in the glass.</p>
-    <a href="#reserve" onMouseEnter="{{ hv.blog }}" onMouseLeave="{{ ctaOff }}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding-bottom:4px;border-bottom:1px solid #4D4D3C;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4D4D3C;white-space:nowrap;font-family:var(--font-sans)">Make a Reservation{{ ar.blog }}</a>
-  </div>
-  <div style="position:relative;min-height:0;background:#E2D1A5;order:{{ mb.dnImgO }}">
-    <img src="uploads/Rustic Crab Masala and Kokum Cocktail.png" alt="Crab Xec Xec and a Kokum Feni Sour on a wooden tray" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
-    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:rgba(20,20,14,.62)"></div>
-    <sc-for list="{{ menuDots }}" as="mh" hint-placeholder-count="0">
-      <img src="uploads/Rustic Crab Masala and Kokum Cocktail.png" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-mask-image:{{ mh.mask }};mask-image:{{ mh.mask }};transition:opacity 500ms ease;opacity:{{ mh.op }}">
-    </sc-for>
-    <div ref="{{ menuBoxRef }}" style="position:absolute;inset:0;pointer-events:none">
-      <sc-for list="{{ menuDots }}" as="md" hint-placeholder-count="5">
-        <div onMouseEnter="{{ md.enter }}" onClick="{{ md.enter }}" onMouseLeave="{{ menuDotLeave }}" style="position:absolute;left:{{ md.x }};top:{{ md.y }};width:{{ mb.dotZ }};height:{{ mb.dotZ }};margin:{{ mb.dotZM }};border-radius:50%;display:grid;place-items:center;pointer-events:auto;cursor:pointer;z-index:{{ md.z }}">
-          <span style="position:absolute;display:{{ mb.pulseD }};width:12px;height:12px;border-radius:50%;background:rgba(251,243,225,.6);animation:tgccPulseSm 2400ms ease-out infinite;animation-delay:{{ md.pd }}"></span>
-          <span style="position:relative;display:grid;place-items:center;box-sizing:border-box;width:{{ mb.dotSz }};height:{{ mb.dotSz }};border-radius:50%;background:{{ mb.dotBg }};border:{{ mb.dotBd }};box-shadow:{{ mb.dotGlow }};transition:transform 300ms cubic-bezier(.2,.7,.2,1);transform:scale({{ md.ds }})"><span style="display:{{ mb.plusD }};position:absolute;width:9px;height:1px;background:#FBF3E1"></span><span style="display:{{ mb.plusD }};position:absolute;width:1px;height:9px;background:#FBF3E1"></span></span>
-          <div style="position:absolute;left:{{ md.lx }};right:{{ md.rx }};top:50%;width:min(280px,60vw);box-sizing:border-box;padding:14px 18px;border:1px solid rgba(255,255,255,.55);background:rgba(251,243,225,.16);backdrop-filter:blur(14px) saturate(1.7);-webkit-backdrop-filter:blur(14px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(255,255,255,.12), 0 8px 28px rgba(28,28,20,.18);display:flex;flex-direction:column;gap:4px;text-align:left;pointer-events:none;transform-origin:{{ md.org }};transition:opacity 280ms ease, transform 380ms cubic-bezier(.2,.7,.2,1);opacity:{{ md.op }};transform:translateY(-50%) translateX({{ md.ty }}) scale({{ md.sc }})">
-            <span style="font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF;text-shadow:0 1px 6px rgba(20,20,14,.35)">{{ md.kind }}</span>
-            <span style="font-family:var(--font-serif);font-size:20px;line-height:1.1;color:#FFFFFF;white-space:nowrap;text-shadow:0 1px 8px rgba(20,20,14,.35)">{{ md.n }}</span>
-            <span style="display:{{ md.dD }};margin-top:4px;font-size:13px;line-height:1.45;color:#FFFFFF;white-space:normal;text-wrap:pretty;text-shadow:0 1px 6px rgba(20,20,14,.45)">{{ md.d }}</span>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </div>
-</section>
 
 <footer data-screen-label="08 Footer" style="position:relative;overflow:hidden;background:#364622;color:#FBF3E1">
   <div style="position:relative;padding:clamp(40px,4vw,56px) clamp(24px,6vw,96px) 0;display:grid;grid-template-columns:{{ mb.ftCols }};gap:clamp(32px,4vw,64px);align-items:start">
@@ -465,12 +528,12 @@ const EXPS = [
   { title: 'Private and Custom', img: 'assets/exp-custom-v3.png', tone: '#844F3F', desc: 'Walk, taste and blend in private, with the day tailored to you.' },
 ];
 const NAV = [
-  { key: 'exp', label: 'Experiences', blurb: 'Tours, tastings and workshops, crafted for the curious.', links: ['The Signature Tour', 'Private & Custom'] },
-  { key: 'events', label: 'Events', blurb: 'The distillery grounds, set for your next gathering.', links: ['Upcoming Events', 'Teams & Corporate', 'Private & Custom'] },
-  { key: 'dining', label: 'Dining', blurb: 'Chef Madhav\'s 4- and 6-course menus, plus the bar.', links: ['The Restaurant', 'The Bar', 'Reserve a Table'] },
-  { key: 'shop', label: 'Shop', blurb: 'Craft spirits, glassware and merch. In-store only.', links: ['Visit the shop'] },
-  { key: 'academy', label: 'Academy', blurb: 'Learn the craft of Indian spirit-making.', links: ['Courses', 'Masterclasses', 'Calendar'] },
-  { key: 'story', label: 'Our Story', blurb: 'Our land, our people, our spirit.', links: ['About Us', 'Innovation', 'Blog', 'Press'] },
+  { key: 'exp', label: 'Experiences', blurb: 'Tours, tastings and workshops, crafted for the curious.', links: [] },
+  { key: 'events', label: 'Private Events', blurb: 'The distillery grounds, set for your next gathering.', links: ['Private Vault', 'Events/Weddings', 'Corporate & MICE'] },
+  { key: 'dining', label: 'Dining', blurb: 'Chef Madhav\'s 4- and 6-course menus, plus the bar.', links: [] },
+  { key: 'shop', label: 'Shop', blurb: 'Craft spirits, glassware and merch. In-store only.', links: [] },
+  { key: 'academy', label: 'Academy', blurb: 'Learn the craft of Indian spirit-making.', links: [] },
+  { key: 'story', label: 'Our Story', blurb: 'Our land, our people, our spirit.', links: [] },
 ];
 const GOA_POLY = '80,40 230,40 310,90 480,160 610,190 660,290 640,440 690,560 660,690 560,790 540,890 460,940 380,920 340,820 310,740 280,670 260,590 240,540 200,480 140,440 180,410 190,370 160,340 120,310 90,260 70,210 50,140';
 const BLR_POLY = '285,51 342,68 399,101 428,152 442,203 470,237 527,321 584,338 613,372 670,406 707,433 713,507 718,575 684,608 641,642 570,659 513,693 470,727 428,777 385,804 328,811 271,828 214,794 157,761 100,727 43,676 57,625 51,558 57,473 57,372 86,287 128,220 185,186 228,135 257,85';
@@ -746,20 +809,20 @@ class Component extends DCLogic {
   expRef = (el) => { if (!el || this._x3io) return; this._x3io = new IntersectionObserver((en) => { const v = en[0].isIntersecting; if (v !== !!this.state.expIn) this.setState({ expIn: v }); }, { threshold: 0.3 }); this._x3io.observe(el); };
   isM() { return (this.state.vw ?? window.innerWidth) < 768; }
   mbVals() { const M = this.isM(), d = (a, b) => M ? b : a;
-    return { qbDatePad: d('10px 52px 10px 24px', '10px 34px 10px 14px'), qbFS: d('18px', '15px'), calIconR: d('22px', '12px'), calIconB: d('14px', '14px'), qbBookPad: d('8px', '10px'), qbBookW: d('auto', '100%'), qbBtnPad: d('0 24px', '0 20px'), qbBtnSz: d('26px', '28px'), mapImgL: d('35%', '0'), mapImgW: d('65%', '100%'), stripL: '0', stripR: 'auto', ftLinksJ: d('end', 'start'),
-      visitH: d('max(62vh,660px)', '100vh'), mapImgT: d('0', '50%'), mapImgH: d('100%', '50%'), expDesk: d('grid', 'none'), expMob: d('none', 'block'), mapT: d('0', '50%'), stripBot: d('0', 'auto'), titleM: d('clamp(12px,2vh,24px) 0 0', '10px 0 0'), spacer: d('0px', '6px'), ctaD: 'none', ctaM: d('none', 'flex'),
+    return { qbDatePad: d('10px 52px 10px 24px', '10px 34px 10px 14px'), qbFS: d('18px', '15px'), calIconR: d('22px', '12px'), calIconB: d('14px', '14px'), qbBookPad: d('8px', '10px'), qbBookW: d('100%', '100%'), qbBtnPad: d('0 24px', '0 20px'), qbBtnSz: d('26px', '28px'), mapImgL: d('35%', '0'), mapImgW: d('65%', '100%'), stripL: '0', stripR: 'auto', ftLinksJ: d('end', 'start'),
+      visitH: d('max(62vh,660px)', 'calc(620px + max(50vh, 440px))'), mapImgT: d('0', '620px'), mapImgH: d('100%', 'calc(100% - 620px)'), expDesk: d('grid', 'none'), expMob: d('none', 'block'), mapT: d('0', '620px'), stripBot: d('0', 'auto'), titleM: d('clamp(12px,2vh,24px) 0 0', '10px 0 0'), spacer: d('0px', '6px'), ctaD: 'none', ctaM: d('none', 'flex'),
       awMob: d('none', 'block'), awDesk: d('grid', 'none'),
       stGap: '0', stBg: '#FBF3E1', stH2Bg: d('transparent', '#FBF3E1'), stI1L: d('4%', '9%'), stI2L: d('40%', '47%'), stTxtD: d('flex', 'contents'), stH2Pad: d('0', '56px 20px 28px'), stPPad: d('0', '20px 20px 0'), stLinkML: d('0', '20px'), stLinkMB: d('0', '56px'), stImgBg: 'transparent', o1: d('0', '1'), o2: d('0', '2'), o3: d('0', '3'),
-      dnImgO: '-1', pulseD: 'block', dotSz: '10px', dotBg: '#FBF3E1', dotBd: 'none', dotGlow: '0 0 8px rgba(251,243,225,.5)', plusD: 'none',
+      dnImgO: d('0', '-1'), pulseD: 'block', dotSz: '10px', dotBg: '#FBF3E1', dotBd: 'none', dotGlow: '0 0 8px rgba(251,243,225,.5)', plusD: 'none',
       heroVid: d('uploads/TGCC-hero-desktop-compressed.mp4#t=0.001', 'uploads/TGCC-hero-mobile-compressed.mp4#t=0.001'),
-      qbCols: d('minmax(0,1.25fr) minmax(0,1fr) auto', 'minmax(0,1fr) minmax(0,1fr)'), qbPad: d('10px 16px 10px 24px', '10px 14px'), pplBr: d('none', 'none'), qbBookJ: d('flex-start', 'center'), qbBookSpan: d('auto', '1 / -1'), qbBookBd: d('none', '1px solid #FFFFFF'), qbBookH: d('0', '48px'),
+      qbCols: d('minmax(0,1.25fr) minmax(0,1fr) 150px', 'minmax(0,1fr) minmax(0,1fr)'), qbPad: d('10px 16px 10px 24px', '10px 14px'), pplBr: d('none', 'none'), qbBookJ: d('flex-start', 'center'), qbBookSpan: d('auto', '1 / -1'), qbBookBd: d('none', '1px solid #FFFFFF'), qbBookH: d('0', '48px'),
       expGrid: d('minmax(0,1.15fr) minmax(0,1.9fr)', 'minmax(0,1fr)'), expH: d('clamp(600px,70vh,658px)', 'auto'), expMediaH: d('auto', '58vh'), rowCols: d('clamp(48px,5vw,88px) minmax(0,1fr) minmax(0,.75fr)', '40px minmax(0,1fr)'), rowPad: d('clamp(28px,4vh,48px) clamp(24px,3vw,48px)', '28px 20px'), thumbs: 'none', illoD: d('block', 'none'),
       pressH: d('83px', 'auto'), pressPad: d('0 clamp(20px,4vw,56px)', '28px 20px'), pressDir: d('row', 'column'), pressGap: d('clamp(32px,5vw,80px)', '18px'), pressW: d('auto', '100%'), pressWrap: d('nowrap', 'wrap'), pressJ: d('space-between', 'center'), pressLogoGap: d('24px', '18px 28px'), pressFlex: d('1 1 0', '1'),
       mapL: d('35%', '0'), mapB: d('0', '96px'), mapPad: d('80px 150px 110px', '32px 16px 4px'), mapInH: d('min(calc(max(62vh,660px) - 190px),calc((65vw - 300px) * 1.324))', '100%'), plFont: d('13px', '11px'), infoD: d('flex', 'none'),
-      stripTop: d('0', '0'), stripW: d('35%', '100%'), stripH: d('auto', '50%'), stripPad: d('clamp(24px,3.4vh,36px) clamp(32px,4vw,64px) clamp(72px,10vh,96px)', '18px 20px 12px'), titleML: d('0', '0'), titleFS: d('clamp(40px,4vw,60px)', '40px'), accGap: d('24px', 'clamp(14px,2.4vh,22px)'),
-      awCols: d('repeat(3,minmax(0,1fr))', '1fr'), awJ: d('center', 'flex-start'), awPad: d('14px 16px', '10px 4px'), awBr: d('1px solid rgba(255,255,255,.35)', 'none'), awBb: d('none', '1px solid rgba(255,255,255,.35)'),
+      stripTop: d('0', '0'), stripW: d('35%', '100%'), stripH: d('auto', '620px'), stripPad: d('clamp(24px,3.4vh,36px) clamp(32px,4vw,64px) clamp(72px,10vh,96px)', '18px 20px 12px'), titleML: d('0', '0'), titleFS: d('clamp(40px,4vw,60px)', '40px'), accGap: d('24px', 'clamp(14px,2.4vh,22px)'),
+      awCols: d('repeat(3,minmax(0,1fr))', '1fr'), gBasis: d('0', 'auto'), gItemH: d('auto', '150px'), gRowW: d('100%', 'max-content'), gOv: d('visible', 'auto'), gGap: d('clamp(12px,1vw,20px)', '10px'), awJ: d('center', 'flex-start'), awPad: d('14px 16px', '10px 4px'), awBr: d('1px solid rgba(77,77,60,.2)', 'none'), awBb: d('none', '1px solid rgba(77,77,60,.2)'),
       stCols: d('minmax(0,1fr) minmax(0,1.05fr)', '1fr'), stBgTop: d('0', 'auto'), stBgW: d('38%', '0'), stBgH: d('auto', '300px'), stPad: d('clamp(48px,7vh,96px) clamp(24px,3vw,48px) clamp(48px,7vh,96px) clamp(24px,7vw,120px)', '0'), stImgH: d('420px', '340px'), stColInset: d('6% clamp(24px,4vw,64px) 6% 0', '20px'),
-      dnCols: d('minmax(0,62fr) minmax(0,38fr)', '1fr'), dnGap: d('0', '28px'), dnRows: d('minmax(0,1fr)', '260px auto'), dnH: d('clamp(400px,34vw,520px)', 'auto'), dnPad: d('0', '0 0 48px'), dnTxtPad: d('clamp(72px,10vh,112px) clamp(32px,4vw,64px) clamp(48px,7vh,72px)', '56px 20px 0'), dotZ: d('120px', '64px'), dotZM: d('-60px 0 0 -60px', '-32px 0 0 -32px'),
+      dnCols: d('minmax(0,38fr) minmax(0,62fr)', '1fr'), dnGap: d('0', '28px'), dnRows: d('minmax(0,1fr)', '260px auto'), dnH: d('clamp(400px,34vw,520px)', 'auto'), dnPad: d('0', '0 0 48px'), dnTxtPad: d('clamp(72px,10vh,112px) clamp(32px,4vw,64px) clamp(48px,7vh,72px)', '56px 20px 0'), dotZ: d('120px', '64px'), dotZM: d('-60px 0 0 -60px', '-32px 0 0 -32px'),
       ftCols: d('auto minmax(240px,340px) minmax(0,1fr)', '1fr'), ftLinks: d('repeat(3,auto)', 'repeat(2,minmax(0,1fr))') }; }
   menuBoxRef = (el) => { if (!el || el === this._mbEl) return; this._mbEl = el; this._mro && this._mro.disconnect(); const set = (w, h) => { const b = this.state.menuBox; if (w && h && (!b || Math.abs(b.w - w) > .5 || Math.abs(b.h - h) > .5)) this.setState({ menuBox: { w, h } }); }; this._mro = new ResizeObserver(([en]) => set(en.contentRect.width, en.contentRect.height)); this._mro.observe(el); requestAnimationFrame(() => { const r = el.getBoundingClientRect(); set(r.width, r.height); }); };
   expSlideProg() { const el = document.getElementById('experiences'); if (!el) return; const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / window.innerHeight)); if (Math.abs((this.state.expSP ?? -1) - p) > .004 || (p === 1 && this.state.expSP !== 1)) this.setState({ expSP: p }); }
@@ -783,7 +846,7 @@ class Component extends DCLogic {
     return {
       expRef: this.expRef,
       exps3: [0, 2].map(k => EX[k]).map((e, i) => { const on = i === act, st = this.ease(this.seg(s.expSP ?? 0, .2 + i * .17, .5 + i * .17)); return { cta: 'Book Now', ...e, i, mImgOrder: i % 2 === 1 ? 1 : 0, ...(() => { const t = this.ease((s.mRowP || [])[i] ?? 0); return { mX: ((1 - t) * (i % 2 ? 36 : -36)) + '%', mOp: .15 + t * .85 }; })(), slideX: this.isM() ? '0%' : ((1 - st) * 101) + '%', idx: String(i + 1).padStart(2, '0'), op: on ? 1 : 0, scale: on ? 1 : 1.06, thumbScale: on ? 1.06 : 1, bg: on ? '#F1E7D0' : '#FBF3E1', rule: 'rgba(77,77,60,.18)', hasFlip: false, flipTitle: ['Show 2 experiences', 'Show 4 experiences', 'Show 3 experiences'][s.expVar || 0], flip: (ev) => { ev && ev.stopPropagation(); this.setState({ expVar: ((s.expVar || 0) + 1) % 3, expAct: 1 }); }, enter: () => { if (act !== i) this.setState({ expAct: i }); }, bookOn: () => this.setState({ cta: 'exb' + i }), ar: arrow(s.cta === 'exb' + i) }; }),
-      qbHref: '#', qbOp: s.qbGone ? 0 : 1, qbPe: s.qbGone ? 'none' : 'auto', qbVis: s.qbGone ? 'hidden' : 'visible', qbTr: s.qbGone ? 'opacity 600ms ease, visibility 0s linear 600ms' : 'opacity 600ms ease, visibility 0s', calOpen: !!s.calOpen, calToggle: () => this.setState({ calOpen: !s.calOpen, calOff: Math.max(0, (sel.getFullYear() - today.getFullYear()) * 12 + sel.getMonth() - today.getMonth()) }), calClose: () => this.setState({ calOpen: false }),
+      gh: Object.fromEntries(Array.from({ length: 6 }, (_, k) => ['g' + (k + 1), () => this.setState({ gHov: 'g' + (k + 1) })])), gLeave: () => this.setState({ gHov: null }), go: Object.fromEntries(Array.from({ length: 6 }, (_, k) => ['g' + (k + 1), s.gHov === 'g' + (k + 1) ? 1 : 0])), qbHref: s.qbMode === 'dine' ? '#reserve' : '#', qbPos: s.qbMode === 'dine' ? 'absolute' : 'fixed', qbCta: s.qbMode === 'dine' ? 'Reserve' : 'Book Now', qbTabs: [['exp', 'Experiences'], ['dine', 'Dining']].map(([k, label]) => { const on = (s.qbMode || 'exp') === k; return { label, on, bg: on ? '#FBF3E1' : 'rgba(77,77,60,.34)', col: on ? '#4D4D3C' : '#FFFFFF', pick: () => this.setState({ qbMode: k, calOpen: false }) }; }), qbOp: s.qbGone ? 0 : 1, qbPe: s.qbGone ? 'none' : 'auto', qbVis: s.qbGone ? 'hidden' : 'visible', qbTr: s.qbGone ? 'opacity 600ms ease, visibility 0s linear 600ms' : 'opacity 600ms ease, visibility 0s', calOpen: !!s.calOpen, calToggle: () => this.setState({ calOpen: !s.calOpen, calOff: Math.max(0, (sel.getFullYear() - today.getFullYear()) * 12 + sel.getMonth() - today.getMonth()) }), calClose: () => this.setState({ calOpen: false }),
       calPrev: () => this.setState({ calOff: Math.max(0, off - 1) }), calNext: () => this.setState({ calOff: off + 1 }), calPrevOp: off > 0 ? 1 : .3, calPrevPe: off > 0 ? 'auto' : 'none',
       calMonth: mo.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }), calDays,
       qbDateLabel: dd === 0 ? 'Today, ' + f : dd === 1 ? 'Tomorrow, ' + f : f,
