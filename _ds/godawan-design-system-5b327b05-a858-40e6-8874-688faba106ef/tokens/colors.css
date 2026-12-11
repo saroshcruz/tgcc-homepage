@@ -1,0 +1,74 @@
+:root{
+/* Colours of the Desert — master palette (Brand Guidelines, "KBA Guidelines: Colours of the Desert") */
+--godawan-light-sandstone:#EEE2D3; /* dominant ground — "the overall vastness of the desert" */
+--godawan-sandstone:#E2B889;       /* desert sandstone — logo band, ribbons */
+--godawan-teal:#179B97;            /* teal accent — the pop of colour, used sparingly */
+--godawan-grey:#9DA2A7;
+--godawan-black:#000000;
+
+/* Logo lockup tones (sampled from LOGO1_Dark) */
+--godawan-sand:#E5B881;
+--godawan-ink:#1D1D1B;
+--godawan-cream:#F4EADC;
+--godawan-graphite:#58585A;
+--godawan-taupe:#6C685E;
+
+/* Variant colour approach — series pairings (Series 02 / 03 / 04) */
+--series-02-base:#D8B8B9; --series-02-pop:#EB6B2B;
+--series-03-base:#C2C4A5; --series-03-pop:#E862A2;
+--series-04-base:#D7D3CA; --series-04-pop:#1689B9;
+
+/* Illustration palette — the hand-tinted bustard engraving */
+--godawan-rust:#A4492B;
+--godawan-ochre:#C9A574;
+--godawan-sage:#878C72;
+--godawan-grass:#BDB8AC;
+
+/* Paper (guideline page ground) */
+--paper:#F0E7E0;
+
+/* Scales */
+--sand-50:#FBF7F1;
+--sand-100:#F4EADC;
+--sand-200:#EEE2D3;
+--sand-300:#E2B889;
+--sand-400:#D49E5E;
+--sand-500:#B7813F;
+
+--teal-100:#D4ECEA;
+--teal-500:#179B97;
+--teal-700:#0F6F6C;
+
+--neutral-0:#FFFFFF;
+--neutral-100:#E6E1DA;
+--neutral-200:#D3CDC4;
+--neutral-300:#B9B5AE;
+--neutral-400:#9DA2A7;
+--neutral-500:#7E7F80;
+--neutral-700:#58585A;
+--neutral-800:#3A3936;
+--neutral-900:#1D1D1B;
+
+/* Semantic status */
+--success:#0F6F6C;
+--warning:#B7813F;
+--danger:#A4492B;
+
+/* Semantic aliases */
+--bg-page:var(--paper);
+--bg-surface:var(--sand-50);
+--bg-surface-warm:var(--godawan-light-sandstone);
+--bg-accent:var(--godawan-sandstone);
+--bg-inverse:var(--godawan-ink);
+--fg-1:var(--godawan-ink);
+--fg-2:var(--godawan-graphite);
+--fg-3:var(--neutral-500);
+--fg-muted:var(--neutral-500);
+--fg-accent:var(--godawan-teal);
+--fg-on-accent:var(--neutral-0);
+--fg-on-inverse:var(--godawan-cream);
+--border-1:var(--neutral-200);
+--border-strong:var(--godawan-ink);
+--link:var(--teal-700);
+--link-hover:var(--godawan-ink);
+}

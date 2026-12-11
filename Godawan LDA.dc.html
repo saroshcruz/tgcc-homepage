@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/tokens/colors.css">
+<link rel="stylesheet" href="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/tokens/typography.css">
+<link rel="stylesheet" href="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/tokens/base.css">
+<link rel="stylesheet" href="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/styles.css">
+<script src="_ds/godawan-design-system-5b327b05-a858-40e6-8874-688faba106ef/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:#F0E7E0;color:#1D1D1B;font-family:var(--font-sans)}
+a{color:#0F6F6C;text-decoration:none}a:hover{color:#1D1D1B}
+</style>
+</helmet>
+
+<main data-screen-label="00 LDA" style="position:relative;min-height:100vh;box-sizing:border-box;overflow:hidden;background:#F0E7E0;display:flex;flex-direction:column;align-items:center;padding:clamp(48px,9vh,104px) 24px clamp(40px,6vh,64px)">
+  <img src="assets/illo-godawan-signature.png" alt="" aria-hidden="true" style="position:absolute;left:clamp(-120px,-4vw,-24px);bottom:-6%;width:clamp(260px,30vw,460px);height:auto;pointer-events:none">
+  <img src="assets/illo-godawan-private.png" alt="" aria-hidden="true" style="position:absolute;right:clamp(-120px,-4vw,-24px);bottom:-6%;width:clamp(260px,30vw,460px);height:auto;pointer-events:none">
+
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,6vh,56px);max-width:520px;width:100%;text-align:center">
+    <img src="assets/godawan-logo-band.png" alt="Godawan Single Malt" style="display:block;width:clamp(200px,22vw,260px);height:auto">
+
+    <h1 style="margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--font-condensed);font-weight:700;font-size:clamp(26px,2.6vw,36px);line-height:1;letter-spacing:.06em;text-transform:uppercase;color:#1D1D1B">Welcome to<span style="font-family:var(--font-script);font-weight:400;text-transform:none;letter-spacing:0;font-size:1.25em;line-height:1.1;color:#179B97">the Spirit of the Desert</span></h1>
+
+    <sc-if value="{{ ask }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:24px;width:100%">
+        <p style="margin:0;font-size:16px;line-height:1.6;color:#58585A">Please enter your date of birth</p>
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;width:min(360px,100%);text-align:left">
+          <x-import component-from-global-scope="GodawanDesignSystem_5b327b.Select" options="{{ months }}" value="{{ m }}" on-change="{{ setM }}" hint-size="100%,46px"></x-import>
+          <x-import component-from-global-scope="GodawanDesignSystem_5b327b.Select" options="{{ years }}" value="{{ y }}" on-change="{{ setY }}" hint-size="100%,46px"></x-import>
+        </div>
+        <span onClick="{{ enter }}" style="display:inline-flex;margin-top:4px">
+          <x-import component-from-global-scope="GodawanDesignSystem_5b327b.Button" variant="primary" size="md" hint-size="140px,46px">Enter</x-import>
+        </span>
+        <span style="min-height:20px;font-size:14px;line-height:1.4;color:#A4492B">{{ err }}</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ denied }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+        <p style="margin:0;font-size:18px;line-height:1.5;color:#1D1D1B">{{ deniedMsg }}</p>
+        <button onClick="{{ back }}" style="padding:8px 0;border:0;border-bottom:1px solid #1D1D1B;background:transparent;font-family:var(--font-condensed);font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#1D1D1B;cursor:pointer">Go back</button>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <p style="position:relative;z-index:1;margin:auto 0 0;padding-top:48px;max-width:420px;text-align:center;font-size:13px;line-height:1.6;color:#58585A;text-wrap:pretty">By entering, you confirm you are of legal drinking age in your country of residence. Please enjoy responsibly.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;minAge&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:21,&quot;min&quot;:18,&quot;max&quot;:25,&quot;tsType&quot;:&quot;number&quot;},&quot;enterHref&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;TGCC Homepage Godawan.dc.html&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { m: '', y: '', err: '', status: 'ask' };
+  renderVals() {
+    const s = this.state, age = this.props.minAge ?? 21, href = this.props.enterHref ?? 'TGCC Homepage Godawan.dc.html';
+    const now = new Date(), nowY = now.getFullYear(), nowM = now.getMonth() + 1;
+    const months = [{ value: '', label: 'Month' }, ...['January','February','March','April','May','June','July','August','September','October','November','December'].map((l, k) => ({ value: String(k + 1), label: l }))];
+    const years = [{ value: '', label: 'Year' }, ...Array.from({ length: 100 }, (_, k) => String(nowY - k))];
+    return {
+      ask: s.status === 'ask', denied: s.status === 'denied', ok: s.status === 'ok',
+      months, years, m: s.m, y: s.y, err: s.err,
+      setM: (v) => this.setState({ m: v, err: '' }), setY: (v) => this.setState({ y: v, err: '' }),
+      deniedMsg: 'Sorry, please visit us when you are ' + age + '.',
+      back: () => this.setState({ status: 'ask', err: '' }),
+      enter: () => {
+        if (!s.m || !s.y) { this.setState({ err: 'Please choose your month and year of birth.' }); return; }
+        const months = (nowY - +s.y) * 12 + (nowM - +s.m);
+        if (months >= age * 12) { window.location.href = href; }
+        else this.setState({ status: 'denied' });
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

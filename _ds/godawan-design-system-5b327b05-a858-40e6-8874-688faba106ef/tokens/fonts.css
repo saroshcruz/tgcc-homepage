@@ -1,0 +1,20 @@
+/* Godawan webfonts — binaries supplied by brand (uploads/) */
+@font-face{font-family:"Beaurencourt FY";src:url("../fonts/BeaurencourtFY-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Beaurencourt FY";src:url("../fonts/BeaurencourtFY-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-LightOblique.ttf") format("truetype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-Oblique.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-BoldOblique.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-BoldNo2.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT";src:url("../fonts/TradeGothicLT-BoldNo2Oblique.ttf") format("truetype");font-weight:800;font-style:italic;font-display:swap}
+
+@font-face{font-family:"Trade Gothic LT Condensed";src:url("../fonts/TradeGothicLT-CondensedNo18.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT Condensed";src:url("../fonts/TradeGothicLT-CondensedNo18Oblique.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Trade Gothic LT Condensed";src:url("../fonts/TradeGothicLT-BoldCondensedNo20.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT Condensed";src:url("../fonts/TradeGothicLT-BoldCondensedNo20Oblique.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+
+@font-face{font-family:"Trade Gothic LT Extended";src:url("../fonts/TradeGothicLT-Extended.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Trade Gothic LT Extended";src:url("../fonts/TradeGothicLT-BoldExtended.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}

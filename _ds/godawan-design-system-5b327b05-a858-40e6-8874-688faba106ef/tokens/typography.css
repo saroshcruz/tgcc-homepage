@@ -1,0 +1,33 @@
+:root{
+/* Beaurencourt FY is a copperplate-style script — matches "artisan whisky" in the lockup. Accent only. */
+--font-script:"Beaurencourt FY","Pinyon Script",cursive;
+--font-sans:"Trade Gothic LT","Helvetica Neue",Arial,sans-serif;
+--font-condensed:"Trade Gothic LT Condensed","Oswald","Arial Narrow",sans-serif;
+--font-extended:"Trade Gothic LT Extended","Trade Gothic LT",Arial,sans-serif;
+/* Roles */
+--font-headline:var(--font-condensed);
+--font-body:var(--font-sans);
+--font-label:var(--font-condensed);
+
+--text-hero:clamp(48px,7vw,96px);
+--text-h1:64px;
+--text-h2:44px;
+--text-h3:30px;
+--text-h4:20px;
+--text-script-lg:56px;
+--text-script:36px;
+--text-body-lg:18px;
+--text-body:16px;
+--text-small:14px;
+--text-eyebrow:13px;
+--text-micro:11px;
+
+--leading-tight:1.02;
+--leading-snug:1.25;
+--leading-body:1.6;
+
+--tracking-headline:0.06em;
+--tracking-eyebrow:0.32em;   /* SINGLE MALT / seal ring — very wide */
+--tracking-label:0.16em;
+--tracking-body:0.01em;
+}
